@@ -1,0 +1,23 @@
+meta {
+  name: Update category
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{baseUrl}}/waste-categories/{{catId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {"name":"Tes Kategori Baru"}
+}
+
+assert {
+  res.status: eq 200
+}
