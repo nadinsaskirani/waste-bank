@@ -1,0 +1,27 @@
+meta {
+  name: Create category
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/waste-categories
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {"name":"Tes Kategori"}
+}
+
+vars:post-response {
+  catId: res.body.category_id
+}
+
+assert {
+  res.status: eq 201
+}

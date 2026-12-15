@@ -1,0 +1,23 @@
+meta {
+  name: Update drop point
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/drop-points/{{dpId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {"name":"Tes DP Baru"}
+}
+
+assert {
+  res.status: eq 200
+}

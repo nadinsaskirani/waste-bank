@@ -1,0 +1,27 @@
+meta {
+  name: Create drop point
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/drop-points
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {"name":"Tes DP","address":"Jl. Tes No. 1"}
+}
+
+vars:post-response {
+  dpId: res.body.drop_point_id
+}
+
+assert {
+  res.status: eq 201
+}

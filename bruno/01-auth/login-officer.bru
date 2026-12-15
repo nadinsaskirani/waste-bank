@@ -1,0 +1,23 @@
+meta {
+  name: Login officer
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {"username":"officer1","password":"Officer12345"}
+}
+
+vars:post-response {
+  officerToken: res.body.token
+}
+
+assert {
+  res.status: eq 200
+}
