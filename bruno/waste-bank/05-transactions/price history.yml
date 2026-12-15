@@ -1,0 +1,25 @@
+info:
+  name: price history
+  type: http
+  seq: 4
+
+http:
+  method: GET
+  url: "{{baseUrl}}/prices/history/11"
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("200 dan ada riwayat", function () {
+          expect(res.status).to.equal(200);
+          expect(res.body.total).to.be.above(1);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

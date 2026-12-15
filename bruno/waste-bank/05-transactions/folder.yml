@@ -1,0 +1,7 @@
+info:
+  name: 05-transactions
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit
