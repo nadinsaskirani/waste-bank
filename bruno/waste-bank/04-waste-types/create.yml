@@ -21,7 +21,7 @@ runtime:
       code: bru.setVar("tname", "Tes " + Date.now());
     - type: tests
       code: |-
-        test("201 dan id ada", function () {
+        test("201 and id exists", function () {
           expect(res.status).to.equal(201);
           expect(res.body.type_id).to.be.a("number");
         });

@@ -1,0 +1,32 @@
+info:
+  name: too precise
+  type: http
+  seq: 17
+
+http:
+  method: POST
+  url: "{{baseUrl}}/withdrawals"
+  body:
+    type: json
+    data: |-
+      {
+        "customer_id": 5,
+        "amount": 10.555
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("400 too many decimals", function () {
+          expect(res.status).to.equal(400);
+          expect(res.body.code).to.equal("TOO_PRECISE");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

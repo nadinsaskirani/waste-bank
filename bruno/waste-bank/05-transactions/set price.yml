@@ -23,7 +23,7 @@ runtime:
       code: bru.setVar("newPrice", 400 + Math.floor(Math.random() * 99) + 1);
     - type: tests
       code: |-
-        test("201 harga baru aktif", function () {
+        test("201 new price is active", function () {
           expect(res.status).to.equal(201);
           expect(res.body.valid_to).to.equal(null);
         });

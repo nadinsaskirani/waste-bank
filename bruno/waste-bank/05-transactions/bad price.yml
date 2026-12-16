@@ -23,7 +23,7 @@ runtime:
       code: bru.setVar("newPrice", 400 + Math.floor(Math.random() * 99) + 1);
     - type: tests
       code: |-
-        test("400 harga salah", function () {
+        test("400 invalid price", function () {
           expect(res.status).to.equal(400);
           expect(res.body.field).to.equal("price_per_kg");
         });
