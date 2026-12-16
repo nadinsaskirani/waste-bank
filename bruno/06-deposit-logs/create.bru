@@ -1,0 +1,25 @@
+meta {
+  name: create log
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/deposits/2999/log
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  { "contamination_level": "low", "officer_notes": "Bruno test", "photos": ["a.jpg"] }
+}
+
+tests {
+  test("201", function () {
+    expect(res.status).to.equal(201);
+  });
+}

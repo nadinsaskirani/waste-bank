@@ -1,0 +1,26 @@
+meta {
+  name: deposit not in mysql
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/deposits/999999/log
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  { "contamination_level": "low" }
+}
+
+tests {
+  test("404", function () {
+    expect(res.status).to.equal(404);
+    expect(res.body.code).to.equal("NOT_FOUND");
+  });
+}

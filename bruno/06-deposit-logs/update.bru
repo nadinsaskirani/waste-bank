@@ -1,0 +1,25 @@
+meta {
+  name: update log
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{baseUrl}}/deposits/2999/log
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  { "contamination_level": "medium" }
+}
+
+tests {
+  test("200", function () {
+    expect(res.status).to.equal(200);
+  });
+}

@@ -1,0 +1,26 @@
+meta {
+  name: bad level
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{baseUrl}}/deposits/2999/log
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  { "contamination_level": "terrible" }
+}
+
+tests {
+  test("400", function () {
+    expect(res.status).to.equal(400);
+    expect(res.body.code).to.equal("BAD_VALUE");
+  });
+}

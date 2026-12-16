@@ -1,0 +1,21 @@
+meta {
+  name: price review
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/reports/price-review?as_of=2026-09-27
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+tests {
+  test("200", function () {
+    expect(res.status).to.equal(200);
+  });
+}

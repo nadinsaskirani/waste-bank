@@ -1,0 +1,22 @@
+meta {
+  name: bad date
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/reports/monthly-waste?from=2026-13-01
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+tests {
+  test("400", function () {
+    expect(res.status).to.equal(400);
+    expect(res.body.code).to.equal("BAD_DATE");
+  });
+}
