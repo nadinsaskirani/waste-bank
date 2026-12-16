@@ -1,0 +1,23 @@
+meta {
+  name: Create invalid body (400)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/drop-points
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {}
+}
+
+assert {
+  res.status: eq 400
+}
