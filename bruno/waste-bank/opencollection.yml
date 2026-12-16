@@ -17,7 +17,7 @@ config:
 request:
   auth:
     type: bearer
-    token: "{{adminToken}}"
+    token: "{{officerToken}}"
 bundled: false
 extensions:
   bruno:

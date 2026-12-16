@@ -1,0 +1,38 @@
+info:
+  name: repeated type
+  type: http
+  seq: 11
+
+http:
+  method: POST
+  url: "{{baseUrl}}/deposits"
+  body:
+    type: json
+    data: |-
+      {
+        "customer_id": 5,
+        "drop_point_id": 1,
+        "items": [
+          { "type_id": 1, "weight_kg": 2 },
+          { "type_id": 1, "weight_kg": 3 }
+        ]
+      }
+  auth:
+    type: bearer
+    token: "{{officerToken}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("400 repeated type", function () {
+          expect(res.status).to.equal(400);
+          expect(res.body.code).to.equal("DUPLICATE_ITEM");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

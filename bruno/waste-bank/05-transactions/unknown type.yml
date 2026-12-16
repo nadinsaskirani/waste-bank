@@ -1,7 +1,7 @@
 info:
   name: unknown type
   type: http
-  seq: 6
+  seq: 7
 
 http:
   method: POST
@@ -13,7 +13,9 @@ http:
         "type_id": 9999,
         "price_per_kg": 500
       }
-  auth: inherit
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
 
 runtime:
   scripts:

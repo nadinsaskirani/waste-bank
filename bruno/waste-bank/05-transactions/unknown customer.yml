@@ -1,0 +1,36 @@
+info:
+  name: unknown customer
+  type: http
+  seq: 12
+
+http:
+  method: POST
+  url: "{{baseUrl}}/deposits"
+  body:
+    type: json
+    data: |-
+      {
+        "customer_id": 99999,
+        "drop_point_id": 1,
+        "items": [
+          { "type_id": 1, "weight_kg": 2 }
+        ]
+      }
+  auth:
+    type: bearer
+    token: "{{officerToken}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("404 customer not found", function () {
+          expect(res.status).to.equal(404);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
