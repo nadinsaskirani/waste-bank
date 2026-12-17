@@ -163,4 +163,4 @@ __marimo__/
 
 # Project: backups and Bruno environment (contains passwords)
 backup/*.sql
-bruno/waste-bank/environments/
+bruno/waste-bank/environments/bruno-transactions/environments/
