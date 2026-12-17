@@ -1,0 +1,11 @@
+name: local
+variables:
+  - name: baseUrl
+    value: http://localhost:5000
+    description: ""
+  - name: adminPass
+    value: Admin12345
+    description: ""
+  - name: officerPass
+    value: Officer12345
+    description: ""
