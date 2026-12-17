@@ -1,0 +1,26 @@
+meta {
+  name: Create duplicate name (409)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/waste-categories
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "name": "Plastic"
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body.code: eq DUPLICATE
+}
