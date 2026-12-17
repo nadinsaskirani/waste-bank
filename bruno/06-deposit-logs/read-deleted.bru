@@ -1,0 +1,22 @@
+meta {
+  name: read after delete
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/deposits/2999/log
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+tests {
+  test("404", function () {
+    expect(res.status).to.equal(404);
+    expect(res.body.code).to.equal("NOT_FOUND");
+  });
+}

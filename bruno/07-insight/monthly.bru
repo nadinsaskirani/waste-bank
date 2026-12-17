@@ -1,0 +1,21 @@
+meta {
+  name: monthly waste
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/reports/monthly-waste?from=2026-01-01&to=2026-09-27
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+tests {
+  test("200", function () {
+    expect(res.status).to.equal(200);
+  });
+}

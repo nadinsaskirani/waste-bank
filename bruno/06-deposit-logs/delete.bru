@@ -1,0 +1,21 @@
+meta {
+  name: delete log
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{baseUrl}}/deposits/2999/log
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+tests {
+  test("200", function () {
+    expect(res.status).to.equal(200);
+  });
+}
