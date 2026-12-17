@@ -1,0 +1,31 @@
+info:
+  name: withdraw unknown customer
+  type: http
+  seq: 18
+
+http:
+  method: POST
+  url: "{{baseUrl}}/withdrawals"
+  body:
+    type: json
+    data: |-
+      {
+        "customer_id": 99999,
+        "amount": 1000
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("404 customer not found", function () {
+          expect(res.status).to.equal(404);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

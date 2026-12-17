@@ -1,0 +1,32 @@
+info:
+  name: withdraw ok
+  type: http
+  seq: 14
+
+http:
+  method: POST
+  url: "{{baseUrl}}/withdrawals"
+  body:
+    type: json
+    data: |-
+      {
+        "customer_id": 5,
+        "amount": 50000
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("201 and balance", function () {
+          expect(res.status).to.equal(201);
+          expect(res.body.amount).to.equal("50000.00");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

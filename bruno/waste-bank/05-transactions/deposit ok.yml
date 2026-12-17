@@ -1,0 +1,47 @@
+info:
+  name: deposit ok
+  type: http
+  seq: 8
+
+http:
+  method: POST
+  url: "{{baseUrl}}/deposits"
+  body:
+    type: json
+    data: |-
+      {
+        "customer_id": 5,
+        "drop_point_id": 1,
+        "items": [
+          { "type_id": 1, "weight_kg": 4.5 },
+          { "type_id": 4, "weight_kg": 3.0 }
+        ]
+      }
+  auth:
+    type: bearer
+    token: "{{officerToken}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("201 and total", function () {
+          expect(res.status).to.equal(201);
+          expect(res.body.total_amount).to.equal("21750.00");
+        });
+  actions:
+    - type: set-variable
+      phase: after-response
+      selector:
+        expression: res.body.deposit_id
+        method: jsonq
+      variable:
+        name: depId
+        scope: runtime
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

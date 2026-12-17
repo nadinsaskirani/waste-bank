@@ -1,0 +1,43 @@
+info:
+  name: create
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/waste-types"
+  body:
+    type: json
+    data: |-
+      {
+        "category_id": 1,
+        "name": "{{tname}}"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: bru.setVar("tname", "Tes " + Date.now());
+    - type: tests
+      code: |-
+        test("201 and id exists", function () {
+          expect(res.status).to.equal(201);
+          expect(res.body.type_id).to.be.a("number");
+        });
+  actions:
+    - type: set-variable
+      phase: after-response
+      selector:
+        expression: res.body.type_id
+        method: jsonq
+      variable:
+        name: typeId
+        scope: runtime
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

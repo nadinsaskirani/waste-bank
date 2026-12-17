@@ -1,0 +1,7 @@
+info:
+  name: 04-waste-types
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit

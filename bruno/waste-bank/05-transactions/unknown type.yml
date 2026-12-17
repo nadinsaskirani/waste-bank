@@ -1,0 +1,35 @@
+info:
+  name: unknown type
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{baseUrl}}/prices"
+  body:
+    type: json
+    data: |-
+      {
+        "type_id": 9999,
+        "price_per_kg": 500
+      }
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
+
+runtime:
+  scripts:
+    - type: before-request
+      code: bru.setVar("newPrice", 400 + Math.floor(Math.random() * 99) + 1);
+    - type: tests
+      code: |-
+        test("404 type not found", function () {
+          expect(res.status).to.equal(404);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

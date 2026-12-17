@@ -1,0 +1,32 @@
+info:
+  name: insufficient balance
+  type: http
+  seq: 15
+
+http:
+  method: POST
+  url: "{{baseUrl}}/withdrawals"
+  body:
+    type: json
+    data: |-
+      {
+        "customer_id": 5,
+        "amount": 999999999
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("409 insufficient balance", function () {
+          expect(res.status).to.equal(409);
+          expect(res.body.code).to.equal("INSUFFICIENT_BALANCE");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

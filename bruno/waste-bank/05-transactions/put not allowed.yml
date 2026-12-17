@@ -1,0 +1,38 @@
+info:
+  name: put not allowed
+  type: http
+  seq: 13
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/deposits/1"
+  body:
+    type: json
+    data: |-
+      {
+        "customer_id": 5,
+        "drop_point_id": 1,
+        "items": [
+          { "type_id": 1, "weight_kg": 4.5 },
+          { "type_id": 4, "weight_kg": 3.0 }
+        ]
+      }
+  auth:
+    type: bearer
+    token: "{{officerToken}}"
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("405 not allowed", function () {
+          expect(res.status).to.equal(405);
+          expect(res.body.code).to.equal("NOT_ALLOWED");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
