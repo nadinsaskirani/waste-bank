@@ -4,7 +4,7 @@ info:
   seq: 20
 
 http:
-  method: POST
+  method: PUT
   url: "{{baseUrl}}/withdrawals/1"
   auth: inherit
 
