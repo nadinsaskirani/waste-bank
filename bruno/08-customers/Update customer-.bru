@@ -1,0 +1,25 @@
+meta {
+  name: Update customer
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/customers/131
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk3NTYyMDI0LCJleHAiOjE3OTc1NjU2MjR9.EHUxE7EQTzvisfy0OyzhHDojojp2Iwj3hEKaZGXy1QM
+}
+
+body:json {
+  {"address":"Jl. Veteran No. 10, Singaraja"}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}

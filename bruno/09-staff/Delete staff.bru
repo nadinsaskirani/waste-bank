@@ -1,0 +1,16 @@
+meta {
+  name: Delete staff
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{baseUrl}}/staff/{{newStaffId}}
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  forwardAuthorizationHeader: false
+}

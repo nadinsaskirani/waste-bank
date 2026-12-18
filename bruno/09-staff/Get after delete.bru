@@ -1,0 +1,16 @@
+meta {
+  name: Get after delete
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/staff/{{newStaffId}}
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  forwardAuthorizationHeader: false
+}
