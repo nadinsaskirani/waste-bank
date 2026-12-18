@@ -13,7 +13,9 @@ http:
         "customer_id": 5,
         "amount": 50000
       }
-  auth: inherit
+  auth:
+    type: bearer
+    token: "{{officerToken}}"
 
 runtime:
   scripts:
