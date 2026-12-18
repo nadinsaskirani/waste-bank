@@ -1,0 +1,25 @@
+meta {
+  name: Update staff
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{baseUrl}}/staff/7
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {"full_name":"Petugas Ubah","role":"officer"}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}

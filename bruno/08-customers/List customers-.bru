@@ -1,0 +1,16 @@
+meta {
+  name: List customers	
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/customers
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  forwardAuthorizationHeader: false
+}

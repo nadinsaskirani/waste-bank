@@ -1,0 +1,30 @@
+meta {
+  name: Create staff
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/staff
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzk3NTY0NDkxLCJleHAiOjE3OTc1NjgwOTF9.9lEfXgJiYrPtVP_6UvLdYCVHnZap0muYjWE23za9F4U
+}
+
+body:json {
+  {"full_name":"Nina riti","username":"staff_tes2","password":"Secret1234","role":"officer"}
+  
+}
+
+vars:post-response {
+  newStaffId: res.body.staff_id
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}

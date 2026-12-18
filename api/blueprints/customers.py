@@ -19,6 +19,17 @@ def get_customer(cid):
     return row
 
 
+def check_phone(raw):
+    if raw is None:
+        fail(400, 'REQUIRED', 'phone is required', 'phone')
+    if not isinstance(raw, str):
+        fail(400, 'BAD_TYPE', 'phone must be text made of digits (0-9)', 'phone')
+    cleaned = raw.strip()
+    if not (cleaned.isascii() and cleaned.isdigit()):
+        fail(400, 'BAD_TYPE', 'phone must contain digits only (0-9), no letters or symbols', 'phone')
+    return val.phone(cleaned)   # still used for the 8-15 digit length check
+
+
 def page_params():
     out = []
     for name, default, low, high in (('page', 1, 1, 1000000), ('limit', 20, 1, 100)):
@@ -37,7 +48,7 @@ def create_customer():
     data = json_body()
     val.only_fields(data, {'full_name', 'phone', 'address', 'username', 'password'})
     full_name = val.text(data.get('full_name'), 'full_name', 100)
-    tel = val.phone(data.get('phone'))
+    tel = check_phone(data.get('phone'))
     uname = val.username(data.get('username'))
     pw = val.password(data.get('password'))
     address = val.text(data.get('address'), 'address', 200, required=False)
@@ -99,7 +110,7 @@ def update_customer(cid):
         sets.append('full_name = %s')
         params.append(val.text(data['full_name'], 'full_name', 100))
     if 'phone' in data:
-        tel = val.phone(data['phone'])
+        tel = check_phone(data['phone'])
         if db.query('SELECT 1 FROM customer WHERE phone = %s AND customer_id <> %s',
                     (tel, cid), one=True):
             fail(409, 'DUPLICATE', 'Phone number is already in use', 'phone')
