@@ -13,7 +13,9 @@ http:
         "category_id": 1,
         "name": "{{tname}}"
       }
-  auth: inherit
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
 
 runtime:
   scripts:
